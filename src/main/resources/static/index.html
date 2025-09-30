@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Música</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Cadastro de Música</h1>
+
+<!-- Criar música -->
+<h2>Criar</h2>
+<input type="text" id="titulo" placeholder="Título">
+<input type="text" id="artista" placeholder="Artista">
+<input type="text" id="genero" placeholder="Gênero">
+<button onclick="criar()">Salvar</button>
+
+<hr>
+
+<!-- Buscar música -->
+<h2>Buscar</h2>
+<input type="text" id="buscarTitulo" placeholder="Título">
+<button onclick="buscar()">Buscar</button>
+<pre id="resultadoBuscar"></pre>
+
+<hr>
+
+<!-- Deletar música -->
+<h2>Deletar</h2>
+<input type="text" id="deletarTitulo" placeholder="Título">
+<button onclick="deletar()">Deletar</button>
+
+<hr>
+
+<!-- Atualizar música -->
+<h2>Atualizar</h2>
+<input type="number" id="id" placeholder="ID">
+<input type="text" id="novoTitulo" placeholder="Novo Título">
+<input type="text" id="novoArtista" placeholder="Novo Artista">
+<input type="text" id="novoGenero" placeholder="Novo Gênero">
+<button onclick="atualizar()">Atualizar</button>
+
+<script>
+    const api = "/musicas";
+
+    // Criar
+    async function criar() {
+      const resp = await fetch(api, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          titulo: document.getElementById("titulo").value,
+          artista: document.getElementById("artista").value,
+          genero: document.getElementById("genero").value
+        })
+      });
+      alert(resp.ok ? "Música criada!" : "Erro ao criar!");
+    }
+
+    // Buscar
+    async function buscar() {
+      const titulo = document.getElementById("buscarTitulo").value;
+      const resp = await fetch(`${api}?titulo=${encodeURIComponent(titulo)}`);
+      if (resp.ok) {
+        const data = await resp.json();
+        document.getElementById("resultadoBuscar").innerText = JSON.stringify(data, null, 2);
+      } else {
+        document.getElementById("resultadoBuscar").innerText = "Música não encontrada!";
+      }
+    }
+
+    // Deletar
+    async function deletar() {
+      const titulo = document.getElementById("deletarTitulo").value;
+      const resp = await fetch(`${api}?titulo=${encodeURIComponent(titulo)}`, { method: "DELETE" });
+      alert(resp.ok ? "Música deletada!" : "Erro ao deletar!");
+    }
+
+    // Atualizar
+    async function atualizar() {
+      const id = document.getElementById("id").value;
+      const resp = await fetch(`${api}/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          titulo: document.getElementById("novoTitulo").value,
+          artista: document.getElementById("novoArtista").value,
+          genero: document.getElementById("novoGenero").value
+        })
+      });
+      alert(resp.ok ? "Música atualizada!" : "Erro ao atualizar!");
+    }
+</script>
+</body>
+</html>

@@ -8,18 +8,20 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-@Table(name = "usuario")
+@Table(name = "musica")
 @Entity
-
-public class Usuario {
+public class Musica {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Integer id;
 
-    @Column(name = "email", unique = true)
-    private String email;
+    @Column(name = "titulo", nullable = false, unique = true)
+    private String titulo;
 
-    @Column(name = "nome")
-    private String nome;
+    @Column(name = "artista", nullable = false)
+    private String artista;
+
+    @Column(name = "genero")
+    private String genero;
 }
